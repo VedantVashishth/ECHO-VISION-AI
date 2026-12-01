@@ -1,0 +1,4 @@
+/.runtime/
+/data/
+/*.crdownload
+__pycache__/

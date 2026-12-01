@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Echo Review</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Echo Review</h1>
+      <div class="actions">
+        <input id="upload" type="file" accept=".avi,.mp4,.mov,.mkv,.webm" aria-describedby="file-name">
+        <label class="button" for="upload">Choose Video</label>
+        <button id="run" class="primary" type="button" disabled>Run Inference</button>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section class="viewer" aria-label="Clip playback">
+      <div class="viewer-head">
+        <h2>Original</h2>
+        <h2>Overlay</h2>
+      </div>
+      <div class="screen">
+        <div id="placeholders" class="placeholders">
+          <p id="original-placeholder">Choose a video to begin.</p>
+          <p id="overlay-placeholder">Run inference to see the overlay.</p>
+        </div>
+        <video id="video" playsinline preload="metadata" aria-label="Synchronized original clip and overlay" hidden></video>
+      </div>
+      <div class="transport">
+        <button id="play" class="play" type="button" aria-label="Play clip" disabled>
+          <span aria-hidden="true"></span>
+        </button>
+        <output id="elapsed">0:00</output>
+        <input id="seek" type="range" min="0" max="0" value="0" aria-label="Playback position" disabled>
+        <output id="duration">0:00</output>
+        <span id="file-name" class="file-name"></span>
+      </div>
+    </section>
+
+    <div class="measurements">
+      <section class="metric" aria-labelledby="ef-title">
+        <h2 id="ef-title">Ejection Fraction</h2>
+        <output id="ef" class="ef">—</output>
+        <p id="ef-note" class="metric-note" hidden></p>
+      </section>
+      <section class="curve" aria-labelledby="curve-title">
+        <div class="curve-head">
+          <h2 id="curve-title">LV Volume Curve</h2>
+          <output id="volume-now" class="volume-now" hidden></output>
+        </div>
+        <canvas id="chart" role="img" aria-label="Left ventricular volume over time"></canvas>
+        <div id="chart-time" class="chart-time" hidden>
+          <span>0 s</span>
+          <output id="chart-end"></output>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
